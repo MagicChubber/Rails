@@ -1,6 +1,5 @@
 package com.aimicor.typesafenavcompose.videoplayer.presentation.state
 
-import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.aimicor.typesafenavcompose.videoplayer.domain.entity.SelectedVideo
 import com.aimicor.typesafenavcompose.videoplayer.domain.usecase.FetchSelectedVideoUseCase
@@ -51,13 +50,8 @@ class VideoPlayerViewModelTest() {
         VideoPlayerUiState(expectedList, VideoPlayingState.Fetching)
     }
 
-    private val savedStateHandle = SavedStateHandle().apply {
-        set("input", input)
-    }
-
-
     private val sut by lazy {
-        VideoPlayerViewModel(fetchSelectedVideoUseCase, savedStateHandle)
+        VideoPlayerViewModel(fetchSelectedVideoUseCase, input)
     }
 
     @Test
