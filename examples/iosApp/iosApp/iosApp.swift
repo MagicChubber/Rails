@@ -2,7 +2,7 @@ import SwiftUI
 import ComposeApp
 
 @main
-struct TypesafeApp: App {
+struct iOSApp: App {
     init() {
          DependenciesKt.doInitKoinIos()
     }
