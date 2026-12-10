@@ -27,8 +27,6 @@ fun ShowVideoRailItem(
     videoItem: VideoRailItem,
     itemSelected: () -> Unit
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-
     Column(
         modifier = modifier
             .width(160.dp)

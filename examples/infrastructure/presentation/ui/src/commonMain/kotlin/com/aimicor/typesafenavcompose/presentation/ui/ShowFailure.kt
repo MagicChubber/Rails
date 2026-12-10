@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,7 +35,6 @@ fun ShowFailure(
         IconButton(onClick = { onClose()}) {
             Icon(
                 painter = painterResource(Res.drawable.baseline_close_24),
-                tint = MaterialTheme.colorScheme.onBackground,
                 contentDescription = null
             )
         }
@@ -46,7 +44,6 @@ fun ShowFailure(
         ) {
             Text(
                 text = stringResource(Res.string.error),
-                color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 20.sp
             )
             Icon(
@@ -57,7 +54,6 @@ fun ShowFailure(
             )
             Text(
                 modifier = Modifier.width(200.dp),
-                color = MaterialTheme.colorScheme.onBackground,
                 text = message,
                 fontSize = 10.sp,
                 textAlign = TextAlign.Center
