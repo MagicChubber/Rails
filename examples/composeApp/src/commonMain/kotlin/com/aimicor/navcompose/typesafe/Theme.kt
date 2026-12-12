@@ -6,22 +6,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import org.koin.compose.koinInject
 
 @Composable
 fun DarkAndLightTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    isDark: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
+    getDynamicColorScheme: GetDynamicColorScheme = koinInject(),
+    dynamicColorScheme: ColorScheme? =
+        if (dynamicColor) getDynamicColorScheme(isDark)
+        else null,
     content: @Composable () -> Unit
-) {
-    val colorScheme = (if (dynamicColor) dynamicColorScheme(darkTheme) else null)
-        ?: if (darkTheme) darkColorScheme() else lightColorScheme()
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        content = content
-    )
-}
-
-/** Platform wallpaper-based colours where supported (Android 12+), otherwise null. */
-@Composable
-internal expect fun dynamicColorScheme(darkTheme: Boolean): ColorScheme?
+) = MaterialTheme(
+    colorScheme = dynamicColorScheme
+        ?: if (isDark) darkColorScheme()
+        else lightColorScheme(),
+    content = content
+)

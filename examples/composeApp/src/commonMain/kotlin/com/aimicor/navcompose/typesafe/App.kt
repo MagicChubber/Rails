@@ -13,22 +13,24 @@ import org.koin.compose.navigation3.koinEntryProvider
 import org.koin.core.annotation.KoinExperimentalAPI
 
 @Composable
-@OptIn(KoinExperimentalAPI::class)
 fun App() {
-    val backStack: SnapshotStateList<Any> = koinInject()
-    DarkAndLightTheme {
-        // Surface paints the theme background and sets LocalContentColor,
-        // so Text/Icon pick up the right light/dark colour without specifying one.
+     DarkAndLightTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
-            NavDisplay(
-                backStack = backStack,
-                onBack = { backStack.removeLastOrNull() },
-                entryDecorators = listOf(
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator()
-                ),
-                entryProvider = koinEntryProvider()
-            )
+            NavDisplay()
         }
     }
 }
+
+@Composable
+@OptIn(KoinExperimentalAPI::class)
+private fun NavDisplay(
+    backStack: SnapshotStateList<Any> = koinInject()
+) = NavDisplay(
+    backStack = backStack,
+    onBack = { backStack.removeLastOrNull() },
+    entryDecorators = listOf(
+        rememberSaveableStateHolderNavEntryDecorator(),
+        rememberViewModelStoreNavEntryDecorator()
+    ),
+    entryProvider = koinEntryProvider()
+)
