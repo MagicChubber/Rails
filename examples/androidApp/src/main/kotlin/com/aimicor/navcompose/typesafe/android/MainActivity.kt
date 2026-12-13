@@ -8,13 +8,13 @@ import androidx.activity.enableEdgeToEdge
 import com.aimicor.navcompose.typesafe.App
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
-        window.navigationBarColor= Color.TRANSPARENT
-        setContent {
-            App()
-        }
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = Color.TRANSPARENT
+        setContent { App() }
     }
 }
