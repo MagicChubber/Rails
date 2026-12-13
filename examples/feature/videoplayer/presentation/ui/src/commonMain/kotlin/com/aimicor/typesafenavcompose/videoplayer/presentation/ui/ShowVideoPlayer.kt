@@ -1,10 +1,15 @@
 package com.aimicor.typesafenavcompose.videoplayer.presentation.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,12 +26,12 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun ShowVideoPlayer(
-    state: VideoPlayingState,
+    modifier: Modifier,
+    state: VideoPlayingState
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(16f / 9f)
+        modifier = modifier
+            .background(color = MaterialTheme.colorScheme.background)
             .border(
                 width = 1.dp,
                 color = MaterialTheme.colorScheme.onBackground,

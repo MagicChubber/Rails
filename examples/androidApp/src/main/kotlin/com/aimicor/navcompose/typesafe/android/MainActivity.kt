@@ -1,5 +1,6 @@
 package com.aimicor.navcompose.typesafe.android
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
+        window.navigationBarColor= Color.TRANSPARENT
         setContent {
             App()
         }
